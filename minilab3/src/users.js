@@ -14,7 +14,7 @@ function createUserStore(pool) {
     },
     async findById(id) {
       const [rows] = await pool.execute(
-        'SELECT id, email, name, picture FROM users WHERE id = ?',
+        'SELECT id, google_sub, email, name, picture, created_at FROM users WHERE id = ?',
         [id]
       );
       return rows[0] ?? null;

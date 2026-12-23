@@ -1,6 +1,6 @@
 # Mini-lab 3: Google sign-in
 
-Express owns the whole OAuth 2.0 Authorization Code + PKCE flow. Users are stored in MySQL by Google `sub`, and login state is a server-side session.
+Express owns the whole OAuth 2.0 Authorization Code + PKCE flow. Users are stored in MySQL by Google `sub`, and login state is a server-side session. After sign-in, the landing page shows the person's picture, name, email, Google ID, first sign-in time and session expiry.
 
 ## Run it
 
@@ -28,7 +28,7 @@ Open http://localhost:3100/Web_Programming/minilab3/
 Google only accepts HTTPS redirect URIs outside localhost. Cloudflare Tunnel provides HTTPS and forwards only the lab's path to `127.0.0.1:3100`.
 
 1. Add the domain to a Cloudflare account and set the nameservers it gives you at the registrar. Wait until Cloudflare shows the domain as active.
-2. Delete the old `A` record for `krungsinsurance.bond` in Cloudflare DNS, so the tunnel can take its place.
+2. If Cloudflare imported an `A` record for `krungsinsurance.bond`, delete it so the tunnel can take its place.
 3. Create the tunnel, once:
 
    ```bash

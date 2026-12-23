@@ -92,7 +92,7 @@ const rowsFor = async (sub) => (await pool.query('SELECT * FROM users WHERE goog
 before(async () => {
   pool = mysql.createPool({
     host: process.env.DB_HOST, port: Number(process.env.DB_PORT), user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD, database: process.env.DB_NAME,
+    password: process.env.DB_PASSWORD, database: process.env.DB_NAME, timezone: 'Z',
   });
   users = createUserStore(pool);
   const google = await listen(fakeGoogle);
@@ -141,6 +141,8 @@ test('callback creates a user row and a session that survives refresh; logout en
     const page = await b.request('/');
     assert.match(page.text, /student@kmitl\.ac\.th/);
     assert.ok(!page.text.includes('<b>Student</b>'), 'name is escaped');
+    assert.ok(page.text.includes(SUB), 'landing page shows the Google ID');
+    assert.match(page.text, /First sign-in/);
   }
 
   const oldSid = b.sid;
@@ -150,6 +152,18 @@ test('callback creates a user row and a session that survives refresh; logout en
   assert.match(out.setCookie, /Expires=Thu, 01 Jan 1970/);
   b.sid = oldSid; // replaying the old cookie must not work
   assert.match((await b.request('/')).text, /Sign in with Google/);
+});
+
+test('landing page shows a Google picture but never one from another host', async () => {
+  for (const [picture, shown] of [
+    ['https://lh3.googleusercontent.com/a/photo=s96-c', true],
+    ['https://evil.example/x.png', false],
+    ['javascript:alert(1)', false],
+  ]) {
+    const b = browser();
+    await b.signIn(student({ picture }));
+    assert.equal((await b.request('/')).text.includes('<img'), shown);
+  }
 });
 
 test('signing in again updates the same row', async () => {

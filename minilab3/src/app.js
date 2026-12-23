@@ -21,7 +21,7 @@ function createApp({ config, oauth, users }) {
     res.set({
       'Cache-Control': 'no-store',
       'Content-Security-Policy':
-        "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "default-src 'none'; style-src 'unsafe-inline'; img-src https://*.googleusercontent.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
       'Referrer-Policy': 'no-referrer',
       'X-Content-Type-Options': 'nosniff',
     });
@@ -40,7 +40,14 @@ function createApp({ config, oauth, users }) {
 
   site.get('/', async (req, res) => {
     const user = req.session.userId ? await users.findById(req.session.userId) : null;
-    res.send(renderPage({ user, basePath: config.basePath, allowedDomain: config.allowedDomain }));
+    res.send(
+      renderPage({
+        user,
+        sessionEnds: req.session.cookie.expires,
+        basePath: config.basePath,
+        allowedDomain: config.allowedDomain,
+      })
+    );
   });
   site.use(
     '/auth',

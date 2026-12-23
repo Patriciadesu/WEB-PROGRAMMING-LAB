@@ -20,6 +20,7 @@ const pool = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  timezone: 'Z', // the MySQL container stores UTC
 });
 const { clientId, clientSecret, redirectUri } = config.google;
 const oauth = new OAuth2Client({ clientId, clientSecret, redirectUri });
