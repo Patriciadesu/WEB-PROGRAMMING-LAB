@@ -1,0 +1,7 @@
+# Cloudflare Tunnel: publishes only the lab's path, nothing else on this machine.
+tunnel: minilab3
+ingress:
+  - hostname: krungsinsurance.bond
+    path: ^/Web_Programming/minilab3(/|$)
+    service: http://127.0.0.1:3100
+  - service: http_status:404

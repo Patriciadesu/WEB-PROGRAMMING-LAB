@@ -25,14 +25,28 @@ Open http://localhost:3100/Web_Programming/minilab3/
 
 ## Deploy at krungsinsurance.bond
 
-Google only accepts HTTPS redirect URIs outside localhost, so the domain needs a certificate and a proxy or tunnel to `127.0.0.1:3100` that **keeps the path** and sends `X-Forwarded-Proto` and `X-Forwarded-For`. Then set these in `.env` and register the same redirect URI with Google:
+Google only accepts HTTPS redirect URIs outside localhost. Cloudflare Tunnel provides HTTPS and forwards only the lab's path to `127.0.0.1:3100`.
 
-```
-BASE_URL=https://krungsinsurance.bond/Web_Programming/minilab3
-GOOGLE_REDIRECT_URI=https://krungsinsurance.bond/Web_Programming/minilab3/auth/google/callback
-```
+1. Add the domain to a Cloudflare account and set the nameservers it gives you at the registrar. Wait until Cloudflare shows the domain as active.
+2. Delete the old `A` record for `krungsinsurance.bond` in Cloudflare DNS, so the tunnel can take its place.
+3. Create the tunnel, once:
 
-An HTTPS `BASE_URL` turns on Secure cookies.
+   ```bash
+   cloudflared tunnel login
+   cloudflared tunnel create minilab3
+   cloudflared tunnel route dns minilab3 krungsinsurance.bond
+   ```
+
+4. Set these in `.env`, and register the same redirect URI with Google:
+
+   ```
+   BASE_URL=https://krungsinsurance.bond/Web_Programming/minilab3
+   GOOGLE_REDIRECT_URI=https://krungsinsurance.bond/Web_Programming/minilab3/auth/google/callback
+   ```
+
+5. Run `npm start` in one terminal and `npm run tunnel` in another. The site is public only while both run.
+
+An HTTPS `BASE_URL` turns on Secure cookies, so use the public address, not localhost, while it is set.
 
 ## Evidence
 
