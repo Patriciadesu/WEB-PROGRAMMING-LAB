@@ -233,6 +233,12 @@ test('an HTTPS base URL gives a Secure cookie behind the proxy', async () => {
     redirect: 'manual', headers: { 'x-forwarded-proto': 'https' },
   });
   assert.match(res.headers.get('set-cookie'), /; Secure/);
+
+  const plain = await fetch(`${secureOrigin}${BASE}/`, {
+    redirect: 'manual', headers: { 'x-forwarded-proto': 'http' },
+  });
+  assert.equal(plain.status, 308);
+  assert.equal(plain.headers.get('location'), `${config.origin}${BASE}/`);
 });
 
 test('config names missing keys and rejects a mismatched redirect URI', () => {

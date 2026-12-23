@@ -21,6 +21,7 @@ function loadConfig(env = process.env) {
 
   return {
     port: Number(env.PORT) || 3100,
+    origin: base.origin,
     basePath,
     secure: base.protocol === 'https:',
     sessionSecret: env.SESSION_SECRET,

@@ -9,6 +9,13 @@ function createApp({ config, oauth, users }) {
   // Behind the HTTPS proxy, trust one hop so Secure cookies and client IPs work.
   if (config.secure) app.set('trust proxy', 1);
 
+  // Secure cookies cannot work over HTTP, so send visitors to HTTPS.
+  app.use((req, res, next) => {
+    if (!config.secure || req.secure) return next();
+    if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(403).send('Use HTTPS');
+    res.redirect(308, `${config.origin}${config.basePath}/`);
+  });
+
   const cookie = {
     path: config.basePath || '/',
     httpOnly: true,
