@@ -1,0 +1,23 @@
+{
+  "name": "minilab3-google-login",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini-lab 3: Google sign-in (Authorization Code + PKCE) with Express and MySQL",
+  "main": "src/server.js",
+  "scripts": {
+    "setup": "node scripts/setup-env.js",
+    "db": "docker compose up -d --wait db",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "tunnel": "cloudflared tunnel --config tunnel.yml run",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "google-auth-library": "^11.4.1",
+    "mysql2": "^3.27.0"
+  }
+}
