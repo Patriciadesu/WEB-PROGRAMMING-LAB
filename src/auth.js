@@ -25,6 +25,7 @@ function createAuthRouter({ config, oauth, users, clearSessionCookie }) {
     req.session.save((err) => (err ? next(err) : res.redirect(url)));
   });
 
+  
   router.get('/google/callback', async (req, res) => {
     const { code, state, error } = req.query;
     const saved = req.session.oauth;
@@ -69,6 +70,7 @@ function createAuthRouter({ config, oauth, users, clearSessionCookie }) {
     }
   });
 
+  //LOGOUT
   router.post('/logout', (req, res, next) => {
     req.session.destroy((err) => {
       if (err) return next(err);
