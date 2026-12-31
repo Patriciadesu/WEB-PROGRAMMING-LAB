@@ -1,3 +1,4 @@
+//UPSERT USER BY SUB
 function createUserStore(pool) {
   return {
     // Identity is Google's stable `sub`; email, name and picture may change.
